@@ -2,209 +2,225 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZepFx | VFX Compositing Portfolio</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: #08090d;
-  color: white;
+  margin: 0;
+  background: #080808;
+  color: #f5f5f5;
   font-family: Arial, sans-serif;
+  line-height: 1.6;
 }
-
+:root {
+  --red: #ef1639;
+  --deep-red: #a90020;
+  --muted: #b6b6b6;
+  --panel: #141414;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
 nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 7%;
-  background: #101117;
   position: sticky;
   top: 0;
   z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 7%;
+  background: rgba(8,8,8,.95);
+  border-bottom: 1px solid #321019;
 }
-
 .logo {
-  font-size: 30px;
-  font-weight: bold;
-  color: #9b87ff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: var(--red);
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 18px;
+nav .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
   font-size: 14px;
 }
-
-nav a:hover {
-  color: #9b87ff;
-}
-
+nav a:hover { color: var(--red); }
 .hero {
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px;
-  background: radial-gradient(
-    ellipse at center,
-    #29204d,
-    #08090d 75%
-  );
-}
-
-.hero h1 {
-  font-size: clamp(65px, 12vw, 150px);
-  letter-spacing: -5px;
-  background: linear-gradient(
-    120deg, #ffffff, #a18aff, #6650db
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero h2 {
-  font-size: clamp(20px, 4vw, 36px);
-  margin: 15px 0;
-}
-
-.hero p {
-  color: #b9b9ca;
-  max-width: 600px;
-  line-height: 1.7;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 14px 28px;
-  border-radius: 30px;
-  background: #8b75ff;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.btn:hover {
-  background: #6650db;
-}
-
-section {
-  padding: 70px 7%;
-  scroll-margin-top: 100px;
-}
-
-section h2 {
-  font-size: 36px;
-  margin-bottom: 25px;
-}
-
-section p {
-  color: #b9b9ca;
-  line-height: 1.8;
-}
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit, minmax(250px, 1fr)
-  );
-  gap: 20px;
-}
-
-.project {
-  background: #151620;
-  border: 1px solid #292938;
-  border-radius: 16px;
+  min-height: 78vh;
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  transition: transform .3s;
-}
-
-.project:hover {
-  transform: translateY(-6px);
-}
-
-.thumbnail {
-  aspect-ratio: 16/9;
   display: grid;
   place-items: center;
-  background: linear-gradient(
-    135deg, #29204d, #151620
-  );
-  color: #b7a9ff;
-  font-size: 20px;
+  text-align: center;
+  padding: 80px 6%;
+  background:
+    radial-gradient(ellipse at 50% 55%,
+      #420713 0%, #190408 38%, #080808 76%);
 }
-
-.project-info {
-  padding: 22px;
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ff244012 1px, transparent 1px),
+    linear-gradient(90deg, #ff244012 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse, black, transparent 75%);
 }
-
-.project-info h3 {
-  margin-bottom: 10px;
+.eyebrow {
+  color: #ff526b;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
-
-.tag {
+.hero h1 {
+  margin: 8px 0 0;
+  font-size: clamp(80px, 18vw, 210px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -.075em;
+  color: var(--red);
+  text-shadow: 0 0 45px #e5092466;
+  animation: reveal 1s ease-out both;
+}
+.hero h2 {
+  font-size: clamp(20px, 4vw, 34px);
+  font-weight: 500;
+  margin: 16px 0;
+}
+.hero p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.btn {
   display: inline-block;
-  background: #30274e;
-  color: #c9bcff;
-  border-radius: 20px;
+  padding: 12px 24px;
+  border: 1px solid var(--red);
+  border-radius: 5px;
+  background: var(--deep-red);
+  color: white;
+  font-weight: bold;
+  transition: background .2s, transform .2s;
+}
+.btn:hover {
+  background: #d30b30;
+  transform: translateY(-2px);
+}
+.outline { background: transparent; }
+section {
+  padding: 75px 7%;
+  scroll-margin-top: 85px;
+}
+.section-title {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 8px 0 25px;
+}
+p { color: var(--muted); }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+}
+.project {
+  display: block;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #322027;
+  border-radius: 12px;
+  transition: transform .25s, border-color .25s;
+}
+.project:hover {
+  transform: translateY(-5px);
+  border-color: var(--red);
+}
+.project img, .project video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+.project-info { padding: 20px; }
+.project-info h3 { margin: 0 0 6px; }
+.project-info p { margin: 0; }
+.about {
+  background: linear-gradient(120deg, #19080c, #0c0c0c 60%);
+  border-top: 1px solid #35121a;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.panel {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid #322027;
+  border-radius: 12px;
+}
+.panel h3 { margin: 0 0 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  border: 1px solid #632031;
+  background: #250b12;
+  color: #ffd9e0;
   padding: 6px 12px;
-  margin: 5px;
-  font-size: 13px;
+  border-radius: 5px;
+  font-size: 14px;
 }
-
-.subheading {
-  margin-top: 25px;
-  margin-bottom: 10px;
+.contact {
+  text-align: center;
+  background: radial-gradient(ellipse at bottom, #320711, #080808 70%);
 }
-
 footer {
   text-align: center;
-  padding: 25px;
-  color: #999;
-  border-top: 1px solid #292938;
+  color: var(--muted);
+  border-top: 1px solid #321019;
+  padding: 20px;
 }
-
-@media(max-width: 600px) {
-  nav {
-    flex-direction: column;
-    gap: 12px;
-    padding: 15px 5%;
-  }
-
-  nav a {
-    margin: 0 7px;
-  }
-
-  .projects {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    scroll-margin-top: 120px;
+[hidden] { display: none !important; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 650px) {
+  nav { flex-direction: column; gap: 6px; }
+  nav .links { gap: 14px; }
+  section { scroll-margin-top: 110px; }
+  .about-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
 </head>
-
 <body>
 
 <nav>
-  <div class="logo">ZepFx</div>
-  <div>
+  <a class="logo" href="#home">ZepFx</a>
+  <div class="links">
     <a href="#home">Home</a>
     <a href="#work">Work</a>
     <a href="#about">About</a>
@@ -212,88 +228,110 @@ footer {
   </div>
 </nav>
 
-<div class="hero" id="home">
-  <h1>ZepFx</h1>
-  <h2>VFX Compositing Artist</h2>
-  <p>
-    Transforming imagination into cinematic
-    reality through digital compositing.
-  </p>
-  <a class="btn" href="#work">Explore My Work</a>
-</div>
+<header class="hero" id="home">
+  <div>
+    <div class="eyebrow">Visual Effects Portfolio</div>
+    <h1>ZepFx</h1>
+    <h2>VFX Compositing Artist</h2>
+    <p>From raw footage to cinematic reality.
+       Exploring the art of visual effects through
+       compositing, integration and storytelling.</p>
+    <div class="actions">
+      <a class="btn" href="#work">Explore My Work ↓</a>
+      <a class="btn outline" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</header>
 
 <section id="work">
-  <h2>Selected Works</h2>
+  <div class="eyebrow">01 / Portfolio</div>
+  <h2 class="section-title">Selected Works</h2>
+  <div class="projects" id="projects"></div>
+  <p id="empty-work">New compositing breakdowns are in progress.</p>
+</section>
 
-  <div class="projects">
+<section class="about" id="about">
+  <div class="eyebrow">02 / Behind ZepFx</div>
+  <h2 class="section-title">About Me</h2>
+  <p>
+    I'm Kiruthiga ,  a final-year Visual Effects student at ICAT
+    Design and Media College, focused on digital
+    compositing and cinematic visual storytelling.
+    I'm seeking junior compositor and internship
+    opportunities to grow in a professional VFX pipeline.
+  </p>
 
-    <div class="project">
-      <div class="thumbnail">Project 01</div>
-      <div class="project-info">
-        <h3>Green Screen Keying</h3>
-        <p>Keying and background integration.</p>
+  <div class="about-grid">
+    <div class="panel">
+      <h3>Software</h3>
+      <div class="tags">
+        <span class="tag">Nuke</span>
+        <span class="tag">Blender</span>
+        <span class="tag">Maya</span>
+        <span class="tag">After Effects</span>
+        <span class="tag">Photoshop</span>
+        <span class="tag">Mocha Pro</span>
       </div>
     </div>
-
-    <div class="project">
-      <div class="thumbnail">Project 02</div>
-      <div class="project-info">
-        <h3>Screen Replacement</h3>
-        <p>Tracking and screen compositing.</p>
+    <div class="panel">
+      <h3>Skills</h3>
+      <div class="tags">
+        <span class="tag">Keying</span>
+        <span class="tag">3D Tracking</span>
+        <span class="tag">Prep &amp; Paint</span>
+        <span class="tag">Compositing</span>
+        <span class="tag">CG Integration</span>
+        <span class="tag">Color Correction &amp; Grading</span>
       </div>
     </div>
-
-    <div class="project">
-      <div class="thumbnail">Project 03</div>
-      <div class="project-info">
-        <h3>Prep & Paint</h3>
-        <p>Object removal and clean plate creation.</p>
-      </div>
-    </div>
-
   </div>
 </section>
 
-<section id="about">
-  <h2>About Me</h2>
-  <p>
-    I'm Kiruthiga, a final-year Visual Effects
-    student at ICAT College of Design and Media.
-    My main interest is digital compositing
-    and cinematic visual storytelling.
-  </p>
-
-  <h3 class="subheading">Software</h3>
-
-  <span class="tag">Nuke</span>
-  <span class="tag">Blender</span>
-  <span class="tag">Maya</span>
-  <span class="tag">After Effects</span>
-  <span class="tag">Photoshop</span>
-  <span class="tag">Mocha Pro</span>
-
-  <h3 class="subheading">Skills</h3>
-
-  <span class="tag">Keying</span>
-  <span class="tag">3D Tracking</span>
-  <span class="tag">Prep & Paint</span>
-  <span class="tag">Compositing</span>
-  <span class="tag">CG Integration</span>
-  <span class="tag">Color Correction & Grading</span>
-
+<section class="contact" id="contact">
+  <div class="eyebrow">03 / Contact</div>
+  <h2 class="section-title">Let's Connect</h2>
+  <p>Available for junior compositing and internship opportunities.</p>
+  <a class="btn" href="mailto:zepfx1801@gmail.com" >Email Me</a>
 </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p>
-    Available for compositing internships
-    and junior VFX opportunities.
-  </p>
-</section>
+<footer>© ZepFx | VFX Compositing Portfolio</footer>
 
-<footer>
-  © 2026 ZepFx | VFX Portfolio
-</footer>
+<script>
+// Add your projects here after uploading the files.
+// Each project needs a title, description and video filename.
+const works = [
+  // Example: remove the // before each line to activate.
+  // {
+  //   title: "Screen Replacement",
+  //   description: "Tracking, reflection and screen integration.",
+  //   video: "screen-replacement.mp4"
+  // },
+];
 
+const gallery = document.getElementById("projects");
+document.getElementById("empty-work").hidden = works.length > 0;
+
+works.forEach(work => {
+  const card = document.createElement("article");
+  card.className = "project";
+
+  const video = document.createElement("video");
+  video.src = work.video;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+
+  const info = document.createElement("div");
+  info.className = "project-info";
+  const title = document.createElement("h3");
+  title.textContent = work.title;
+  const description = document.createElement("p");
+  description.textContent = work.description;
+
+  info.append(title, description);
+  card.append(video, info);
+  gallery.append(card);
+});
+</script>
 </body>
 </html>
