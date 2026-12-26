@@ -1,1 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZepFx | VFX Compositing Portfolio</title>
 
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #08090d;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: #101117;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #9b87ff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #9b87ff;
+}
+
+.hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(
+    ellipse at center,
+    #29204d,
+    #08090d 75%
+  );
+}
+
+.hero h1 {
+  font-size: clamp(65px, 12vw, 150px);
+  letter-spacing: -5px;
+  background: linear-gradient(
+    120deg, #ffffff, #a18aff, #6650db
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  font-size: clamp(20px, 4vw, 36px);
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #b9b9ca;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  background: #8b75ff;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #6650db;
+}
+
+section {
+  padding: 70px 7%;
+  scroll-margin-top: 100px;
+}
+
+section h2 {
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+section p {
+  color: #b9b9ca;
+  line-height: 1.8;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(250px, 1fr)
+  );
+  gap: 20px;
+}
+
+.project {
+  background: #151620;
+  border: 1px solid #292938;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .3s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+}
+
+.thumbnail {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg, #29204d, #151620
+  );
+  color: #b7a9ff;
+  font-size: 20px;
+}
+
+.project-info {
+  padding: 22px;
+}
+
+.project-info h3 {
+  margin-bottom: 10px;
+}
+
+.tag {
+  display: inline-block;
+  background: #30274e;
+  color: #c9bcff;
+  border-radius: 20px;
+  padding: 6px 12px;
+  margin: 5px;
+  font-size: 13px;
+}
+
+.subheading {
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #999;
+  border-top: 1px solid #292938;
+}
+
+@media(max-width: 600px) {
+  nav {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 5%;
+  }
+
+  nav a {
+    margin: 0 7px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    scroll-margin-top: 120px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">ZepFx</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero" id="home">
+  <h1>ZepFx</h1>
+  <h2>VFX Compositing Artist</h2>
+  <p>
+    Transforming imagination into cinematic
+    reality through digital compositing.
+  </p>
+  <a class="btn" href="#work">Explore My Work</a>
+</div>
+
+<section id="work">
+  <h2>Selected Works</h2>
+
+  <div class="projects">
+
+    <div class="project">
+      <div class="thumbnail">Project 01</div>
+      <div class="project-info">
+        <h3>Green Screen Keying</h3>
+        <p>Keying and background integration.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="thumbnail">Project 02</div>
+      <div class="project-info">
+        <h3>Screen Replacement</h3>
+        <p>Tracking and screen compositing.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="thumbnail">Project 03</div>
+      <div class="project-info">
+        <h3>Prep & Paint</h3>
+        <p>Object removal and clean plate creation.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I'm Kiruthiga, a final-year Visual Effects
+    student at ICAT College of Design and Media.
+    My main interest is digital compositing
+    and cinematic visual storytelling.
+  </p>
+
+  <h3 class="subheading">Software</h3>
+
+  <span class="tag">Nuke</span>
+  <span class="tag">Blender</span>
+  <span class="tag">Maya</span>
+  <span class="tag">After Effects</span>
+  <span class="tag">Photoshop</span>
+  <span class="tag">Mocha Pro</span>
+
+  <h3 class="subheading">Skills</h3>
+
+  <span class="tag">Keying</span>
+  <span class="tag">3D Tracking</span>
+  <span class="tag">Prep & Paint</span>
+  <span class="tag">Compositing</span>
+  <span class="tag">CG Integration</span>
+  <span class="tag">Color Correction & Grading</span>
+
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>
+    Available for compositing internships
+    and junior VFX opportunities.
+  </p>
+</section>
+
+<footer>
+  © 2026 ZepFx | VFX Portfolio
+</footer>
+
+</body>
+</html>
